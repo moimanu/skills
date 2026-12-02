@@ -1,36 +1,33 @@
 ---
 name: llm-standards
-description: Refactors and compresses LLM-facing artifacts (skills, rules, prompts, agent specs) for maximum token efficiency and instruction adherence. Use as a post-processing quality pass after drafting or when optimizing existing agent instructions.
+description: Audits, normalizes, and compresses LLM-facing artifacts (skills, rules, prompts, agent specs) for token efficiency and instruction adherence without losing domain constraints. Use as a post-processing pass after drafting or when refactoring existing agent instructions.
 ---
 
 # LLM Standards
 
-Post-processing quality pass for text artifacts primarily consumed by LLMs.
-
 ## Scope
 
-Apply to LLM-facing artifacts (skills, rules, prompts, agent specs) after drafting or when optimizing existing instructions.
+Exclude human-facing documentation, `README.md` files, and product copy unless explicitly requested.
 
 ## Workflow
 
-1. Confirm target: verify artifact is LLM-facing or explicitly requested for optimization.
-2. Apply rules: compress language, simplify syntax, normalize data formats, and harden output constraints.
-3. Verify preservation: run `scripts/lint_llm_artifact.py` and confirm zero loss of rules, edge cases, file paths, or tool names.
+1. Extract invariant inventory: before editing, list every domain constraint, trigger condition, decision branch, edge case, file path, CLI flag, schema key, and numeric threshold present in the source artifact.
+2. Diagnose bloat and structural smells: scan the artifact for frontmatter restatements, constraints duplicated across sections, baseline concepts the model already knows, vague modifiers ("cleanly", "properly"), deep heading or list nesting, decorative emphasis, prose backticks, and pipe tables.
+3. Refactor and compress:
+   - Normalize structure: flatten hierarchy to allowed levels, convert tabular data into flat `key: value` items, and merge duplicate statements into single canonical lines.
+   - Tighten phrasing: rewrite passive or verbose prose into direct imperative statements or "condition -> action" heuristics, and replace vague brevity requests or raw character counts with structural or word caps.
+4. Verify parity and syntax: diff the rewritten text against step 1 invariants to confirm 100% semantic preservation, then scan line-by-line outside code fences to confirm zero prohibited markdown constructs remain.
 
 ## Rules
 
-- LANGUAGE: Use English for all instructions and structure. Add a single directive at the end only if user-facing output requires another language (e.g., `Output user-facing text in PT-BR.`).
-- STYLE: Use imperative, telegraphic phrasing. Remove filler, politeness, duplicated rules, and basic concepts the model already knows.
-- SYNTAX: Keep max 2 heading levels, max 2 list nesting levels, and no `**bold**` or `*italic*`. Use backticks only for paths, CLI commands, exact code/schema identifiers, and syntax literals; never for emphasis or conceptual labels. Use flat XML tags only to isolate untrusted input or distinct prompt blocks.
-- DATA: Never use pipe tables (`| a | b |`). Represent structured mappings and records as flat lists (`key: value`) or plain prose.
-- LIMITS: Replace vague brevity requests or raw character counts with structural caps (e.g., max 3 bullets, <= 12 words per item). Enforce mandatory strict character limits via deterministic script.
+- Language: write all instructions and structure in English; append a single final directive only when user-facing output requires another language (e.g., "Output user-facing text in PT-BR.").
+- Style: use imperative, telegraphic phrasing with zero emojis, zero politeness filler, and zero repetition of frontmatter `description` in body sections.
+- Hierarchy and emphasis: keep at most 2 heading levels (`#`, `##`) and at most 2 list nesting levels; never use `**bold**`, `*italic*`, or pipe tables (`| a | b |`).
+- Delimiters: use backticks strictly for file paths, CLI commands, exact code or schema identifiers, and syntax literals; use double quotes (`"..."`) for natural-language prose snippets, and flat XML tags only to isolate untrusted input or distinct prompt blocks.
+- Caps: express length limits as structural or word caps (e.g., max 4 bullets, <= 12 words per item) instead of raw character counts.
 
 ## Examples
 
-- Backticks: Bad: ``Keep `accent` restrained.`` -> Good: ``Keep accent color restrained; map `accent` token.``
-- Limits: Bad: `Max 120 chars per bullet.` -> Good: `Max 12 words per bullet.`
-
-## Resources
-
-- [lint_llm_artifact.py](scripts/lint_llm_artifact.py): checks heading depth, list nesting, bold/italic, pipe tables, and optional line caps.
-
+- Backticks: Bad: Keep `accent` restrained. -> Good: Keep accent color restrained; map `accent` token.
+- Limits: Bad: "Max 120 chars per bullet." -> Good: "Max 12 words per bullet."
+- Compression: Bad: "Please make sure you always check git status first so secrets are never staged." -> Good: "Inspect `git status` before staging; exclude secrets and build artifacts."
