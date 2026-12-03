@@ -18,7 +18,7 @@ Exclude trivial one-off scripts, throwaway prototypes, and purely cosmetic edits
 3. Execute by task mode:
    - Feature implementation: model domain types and explicit failure states first, declare required consumer ports, implement single-purpose use cases, then implement edge adapters and composition-root wiring.
    - Structural refactoring: isolate direct ORM, HTTP, or SDK calls behind inner-layer ports, extract business rules out of controllers or persistence models into pure domain functions, and replace boolean mode flags or deep nesting with focused units.
-4. Verify boundary integrity: inspect imports across modified inner-layer files to confirm zero references to outer frameworks, ORMs, or transport packages, verify explicit error propagation on failure paths, and run available typechecks or tests.
+4. Verify boundary integrity: inspect imports across modified inner-layer files against dependency-direction rules, verify explicit error propagation on failure paths, and run available typechecks or tests.
 
 ## Rules
 
