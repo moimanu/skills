@@ -28,11 +28,11 @@ Exclude non-visual backend logic, CLI internals, source code comments, and devel
 
 1. Inspect stack and theme architecture: detect the project's styling mechanism (CSS custom properties, Tailwind `@theme` or config, CSS Modules, mobile `StyleSheet` or `ThemeData`, desktop theme tokens) and active light/dark mode setup before editing components.
 2. Bind semantic tokens centrally: map `## Definitions` into the stack's root theme layer so components consume semantic roles (`bg`, `surface`, `text`, `muted`, `accent`, `danger`, `warning`, `success`) and inherit `font-family` globally across text and form controls.
-3. Compose layout, states, scroll behavior, and iconography:
-   - Build hierarchy through borderless `bg` and `surface` tonal planes, 4-unit spacing multiples, and `text` vs `muted` contrast for high information density.
-   - Express hover, active, `:focus-visible`, and disabled states with subtle surface or opacity shifts and keyboard focus rings; keep scrollbars hidden while preserving scrollability and revealing overflow naturally via edge-peeking content or subtle fade masks.
-   - Place 2-unit-stroke vector icons only where they aid scanning or compact actions, attach accessible names to icon-only controls, and strip duplicate actions, repeated labels, or unnecessary wrapper layers.
-4. Audit visual and accessibility fidelity: scan modified styles and components to eliminate element borders, visible scrollbars, mixed font families, redundant controls, labels, or wrappers, raw off-palette colors, heavy elevation shadows, decorative gradients, glass blurs, UI emojis, and unlabeled icon buttons.
+3. Compose layout, states, and iconography:
+   - Structure hierarchy using tonal planes (`bg` vs `surface`), 4-unit spacing multiples, and `text` vs `muted` contrast for high information density.
+   - Express hover, active, `:focus-visible`, and disabled states with subtle surface or opacity shifts and keyboard focus rings; signal scrollable overflow naturally via edge-peeking content or fade masks.
+   - Add compact vector icons only where they aid scanning or compact actions, and strip duplicate actions or unnecessary wrapper layers.
+4. Audit fidelity: inspect modified styles and components against `## Rules` to confirm palette restraint, typography uniformity, hidden scrollbars, zero borders or decorative effects, zero redundant controls, and accessible icon labels.
 
 ## Rules
 
