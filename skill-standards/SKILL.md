@@ -1,9 +1,9 @@
 ---
-name: skill-creator
-description: Designs, authors, and refactors on-demand agent skills as executable workflows using progressive disclosure and trigger-gate optimization. Use when creating a new skill, converting passive rules into actionable playbooks, or auditing and refactoring existing skills.
+name: skill-standards
+description: Designs, refactors, and audits on-demand agent skills as executable workflows using progressive disclosure and trigger-gate optimization. Use when creating a new skill, converting passive rules into actionable playbooks, or auditing and refactoring existing skills.
 ---
 
-# Skill Creator
+# Skill Standards
 
 ## Definitions
 
