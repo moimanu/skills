@@ -1,9 +1,9 @@
 ---
-name: llm-standards
+name: llm-structure
 description: Audits and normalizes the structural architecture, markdown syntax, and delimiter hygiene of LLM-facing artifacts (skills, rules, prompts, agent specs). Use as a structural pass when drafting or refactoring agent instructions.
 ---
 
-# LLM Standards
+# LLM Structure
 
 ## Scope
 

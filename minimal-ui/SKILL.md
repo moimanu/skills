@@ -1,9 +1,9 @@
 ---
-name: minimal-design-system
+name: minimal-ui
 description: Themes and builds high-density, monochrome-first, borderless interfaces by mapping stack-agnostic design tokens, tonal surface hierarchy, single-family typography, natural scroll cues, and 2-unit-stroke vector icons into target UI stacks. Use when designing screens, setting up themes or design tokens, building frontend components, or refactoring cluttered UI across web, mobile, or desktop apps.
 ---
 
-# Minimal Design System
+# Minimal UI
 
 ## Scope
 
