@@ -476,8 +476,7 @@ h2 {
   line-height: 1.5;
   overflow-x: auto;
   scrollbar-width: none;
-  white-space: pre-wrap;
-  word-break: break-word;
+  white-space: pre;
 }
 
 .raw-markdown::-webkit-scrollbar {
