@@ -226,13 +226,13 @@ h2 {
 
 .comparison-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 12px;
 }
 
 @media (max-width: 640px) {
   .comparison-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -243,6 +243,7 @@ h2 {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
 }
 
 .pane-label {
@@ -284,12 +285,16 @@ h2 {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .preview-bad-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
   font-family: Georgia, serif;
   font-size: 16px;
   font-weight: 700;
@@ -300,6 +305,7 @@ h2 {
   gap: 8px;
   overflow-x: scroll;
   padding-bottom: 4px;
+  max-width: 100%;
 }
 
 .preview-bad-tab {
@@ -345,6 +351,8 @@ h2 {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .preview-good-head {
@@ -352,6 +360,7 @@ h2 {
   align-items: baseline;
   justify-content: space-between;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
 .preview-good-title {
@@ -364,6 +373,7 @@ h2 {
   gap: 4px;
   overflow-x: auto;
   scrollbar-width: none;
+  max-width: 100%;
 }
 
 .preview-good-tabs::-webkit-scrollbar {
@@ -397,6 +407,8 @@ h2 {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
   font-size: 12px;
 }
 
