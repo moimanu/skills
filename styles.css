@@ -46,6 +46,7 @@
   margin: 0;
   padding: 0;
   border: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html,
@@ -94,6 +95,12 @@ button {
   gap: 16px;
 }
 
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .topbar-title {
   display: flex;
   flex-direction: column;
@@ -133,6 +140,7 @@ h2 {
   border-radius: var(--radius);
   background: var(--surface);
   color: var(--text);
+  text-decoration: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -474,5 +482,79 @@ h2 {
 
 .raw-markdown::-webkit-scrollbar {
   display: none;
+}
+
+.drawer-backdrop[hidden],
+.drawer[hidden] {
+  display: none;
+}
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 40;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(440px, 100vw);
+  background: var(--surface);
+  padding: 24px 16px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  z-index: 50;
+}
+
+.drawer::-webkit-scrollbar {
+  display: none;
+}
+
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.drawer .icon-btn {
+  background: var(--bg);
+}
+
+.drawer .icon-btn:hover {
+  background: var(--surface-hover);
+}
+
+.changelog-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.changelog-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.changelog-entry + .changelog-entry {
+  border-top: 1px solid rgba(127, 127, 127, 0.2);
+  padding-top: 20px;
+}
+
+.changelog-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.changelog-text {
+  font-size: 14px;
+  color: var(--muted);
 }
 

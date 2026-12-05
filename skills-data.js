@@ -299,62 +299,50 @@ Exclude human-facing documentation, \`README.md\` files, and product copy.
 - Structure: Bad: Pipe table mapping triggers to actions. -> Good: Flat list formatted as \`trigger -> action\`.`
   },
   {
-    id: 'minimal-ui',
-    name: 'minimal-ui',
-    summary: 'Superfícies tonais sem bordas, paleta monocromática e tipografia uniforme.',
+    id: 'ui-fundamentals',
+    name: 'ui-fundamentals',
+    summary: 'Princípios universais de UI (Gestalt, hierarquia, densidade, semiótica e responsividade) sem estética fixa.',
     comparisons: [
       {
         rule: 'Exemplo visual completo',
-        meta: 'Painel de deploy: bordas, gradientes, emojis, scrollbar visível e botões redundantes vs superfícies tonais sem bordas',
+        meta: 'Painel de deploy: excesso visual, emojis, ações duplicadas e baixa hierarquia vs agrupamento por proximidade, densidade e contraste limpo',
         kind: 'preview'
       }
     ],
     markdown: `---
-name: minimal-ui
-description: Themes and builds high-density, monochrome-first, borderless interfaces by mapping stack-agnostic design tokens, tonal surface hierarchy, single-family typography, natural scroll cues, and 2-unit-stroke vector icons into target UI stacks. Use when designing screens, setting up themes or design tokens, building frontend components, or refactoring cluttered UI across web, mobile, or desktop apps.
+name: ui-fundamentals
+description: Applies universal UI design principles (Gestalt grouping, visual hierarchy, cognitive load reduction, alignment, semiotics, and responsive layout) to any interface without forcing a fixed aesthetic. Use when designing screens, structuring layouts, building frontend components, or refactoring cluttered UI across web, mobile, or desktop apps.
 ---
 
-# Minimal UI
+# UI Fundamentals
 
 ## Scope
 
 Exclude non-visual backend logic, CLI internals, source code comments, and developer documentation.
 
-## Definitions
-
-- \`bg\`: \`#0a0a0a\` (dark) / \`#ffffff\` (light)
-- \`surface\`: \`#121212\` (dark) / \`#f5f5f5\` (light)
-- \`text\`: \`#eaeaea\` (dark) / \`#111111\` (light)
-- \`muted\`: \`#737373\` (dark) / \`#666666\` (light)
-- \`accent\`: \`#ffffff\` (dark) / \`#000000\` (light), or one project-specific brand hue
-- \`danger\`: \`#ef4444\` (dark) / \`#dc2626\` (light), desaturated on surfaces
-- \`warning\`: \`#f59e0b\` (dark) / \`#d97706\` (light), desaturated on surfaces
-- \`success\`: \`#22c55e\` (dark) / \`#16a34a\` (light), desaturated on surfaces
-- \`radius\`: \`6px\` (or stack equivalent)
-- \`font-family\`: \`system-ui, -apple-system, sans-serif\`
-- Spacing scale: 4-unit base (\`4px\` / \`0.25rem\` / \`4dp\` multiples: 4, 8, 12, 16, 24, 32)
-- Type scale: 12 meta, 14 body, 16 subhead, 20 title (in stack units) at 1.4 line-height
-
 ## Workflow
 
-1. Inspect stack and theme architecture: detect the project's styling mechanism (CSS custom properties, Tailwind \`@theme\` or config, CSS Modules, mobile \`StyleSheet\` or \`ThemeData\`, desktop theme tokens) and active light/dark mode setup before editing components.
-2. Bind semantic tokens centrally: map \`## Definitions\` into the stack's root theme layer so components consume semantic roles (\`bg\`, \`surface\`, \`text\`, \`muted\`, \`accent\`, \`danger\`, \`warning\`, \`success\`) and inherit \`font-family\` globally across text and form controls.
-3. Compose layout, states, and iconography:
-   - Structure hierarchy using tonal planes (\`bg\` vs \`surface\`), 4-unit spacing multiples, and \`text\` vs \`muted\` contrast for high information density.
-   - Express hover, active, \`:focus-visible\`, and disabled states with subtle surface or opacity shifts and keyboard focus rings; signal scrollable overflow naturally via edge-peeking content or fade masks.
-   - Add compact vector icons only where they aid scanning or compact actions, and strip duplicate actions or unnecessary wrapper layers.
-4. Audit fidelity: inspect modified styles and components against \`## Rules\` to confirm palette restraint, typography uniformity, hidden scrollbars, zero borders or decorative effects, zero redundant controls, and accessible icon labels.
+1. Inspect stack, component library, and existing theme tokens:
+   - No design system or tokens -> load \`references/default-tokens.md\` as fallback baseline.
+   - Principle conflicts with existing design system or requires brittle overrides (\`!important\`, deep selector hacks, heavy wrapper boilerplate) -> pause before editing, describe the conflict, propose a stack-native alternative, and ask how to proceed.
+2. Structure layout and information density: prioritize elements by task, group via proximity and alignment on a consistent spacing scale, and strip redundant controls, repeated labels, and unnecessary nesting.
+3. Refine interactions, semiotics, and responsiveness: replace verbose labels with unambiguous icons where scannability improves, keep text for abstract meanings, define interactive states (hover, active, \`:focus-visible\`, disabled), and ensure fluid reflow across viewports.
+4. Audit failure modes: verify zero horizontal overflow, responsive target sizing, focus and accessible-name compliance, native styling without specificity hacks, and zero decorative emojis.
 
 ## Rules
 
-- Borderless surfaces: omit element borders and divider lines (\`border: none\`); separate regions solely with \`bg\` vs \`surface\` tonal contrast and spacing, reserving \`:focus-visible\` outline rings strictly for keyboard accessibility.
-- Typography uniformity: apply the same \`font-family\` across all text, headings, and form controls (\`font-family: inherit\` on inputs and buttons); introduce a secondary family (e.g., monospace) only when explicitly specified.
-- Invisible scrollbars: hide native scrollbar chrome (\`scrollbar-width: none\`, \`::-webkit-scrollbar\` hidden, or stack equivalent) on scrollable containers, and signal overflow naturally through partially clipped edge items or subtle fade masks.
-- Palette restraint: keep surfaces, navigation, and standard controls monochrome with at most one \`accent\` hue; reserve \`danger\`, \`warning\`, and \`success\` strictly for validation, alerts, status indicators, and destructive actions.
-- Visual purity: never use heavy drop shadows, decorative gradients, glass blurs, or emojis in UI chrome, labels, empty states, or product copy.
-- Zero redundancy: eliminate duplicate controls, repeated labels or headers, redundant status indicators that restate visible text, unnecessary wrapper containers, and icon+label pairs that duplicate meaning unless the icon serves as a scannable functional anchor.
-- Vector geometry: format SVG icons to Lucide specs (\`24x24\` \`viewBox\`, \`16px\` default size, \`fill="none"\`, \`stroke="currentColor"\`, \`stroke-width="2"\`, \`stroke-linecap="round"\`, \`stroke-linejoin="round"\`), or equivalent 2-unit-stroke monochrome vectors on non-SVG stacks.
-- Accessibility: provide an accessible name (\`aria-label\`, visually hidden text, or native accessibility property) on every icon-only interactive control; never pair \`aria-label\` with a redundant HTML \`title\` attribute.`
+- Group related elements via proximity, alignment, and shared containers; omit arbitrary borders or dividers when spacing and contrast separate regions.
+- Show only task-relevant information and actions; disclose secondary controls progressively.
+- Differentiate primary, secondary, and metadata levels via scale, weight, and contrast on a consistent spatial grid without arbitrary pixel offsets.
+- Remove duplicate actions, repeated headers, status badges restating visible text, and redundant icon-plus-label pairs unless the icon serves as a scannable anchor.
+- Use uniform vector icons for universally recognizable actions; never use decorative emojis in UI chrome, labels, or empty states.
+- Avoid rigid fixed-width layouts; preserve usable click and touch targets across narrow and wide viewports.
+- Use the target framework's native styling APIs and component patterns; never introduce specificity hacks or brittle overrides.
+- Maintain readable contrast, visible \`:focus-visible\` focus rings, and accessible names (\`aria-label\` or native equivalents) on every icon-only interactive control without redundant \`title\` attributes.
+
+## Resources
+
+- \`references/default-tokens.md\`: load only when the target project lacks an existing design system, brand palette, or theme tokens.`
   },
   {
     id: 'skill-patterns',
@@ -452,5 +440,28 @@ description: Designs, refactors, and audits on-demand agent skills as executable
 ## Examples
 
 - Capability framing: Bad: "Enforces Clean Architecture: inner layers must not import frameworks." -> Good: "1. Trace imports in touched modules to locate external I/O calls. 2. Extract narrow consumer-owned ports in inner layers and move concrete SDK calls to edge adapters."`
+  }
+];
+
+window.CHANGELOG = [
+  {
+    date: '2026-12-05',
+    title: 'Substituição de minimal-ui por ui-fundamentals',
+    text: 'Remoção completa de minimal-ui e criação de ui-fundamentals com foco em princípios universais (Gestalt, hierarquia visual, carga cognitiva, semiótica e responsividade), movendo paleta monocromática, escala tipográfica e especificações Lucide para references/default-tokens.md como fallback condicional e adicionando passo de alinhamento no workflow para evitar conflitos com tokens existentes.'
+  },
+  {
+    date: '2026-12-03',
+    title: 'Padronização de nomes e separação de responsabilidades',
+    text: 'Renomeação de skill-creator para skill-patterns, llm-standards para llm-structure e minimal-design-system para minimal-ui, além da extração de linguistic-economy como skill independente, alinhando cada nome ao papel executável e isolando a compressão linguística da normalização estrutural de artefatos para LLM.'
+  },
+  {
+    date: '2026-12-03',
+    title: 'Remoção de redundâncias e foco operacional nos workflows',
+    text: 'Eliminação de triplicação de regras no workflow de UI, deduplicação de checagens em clean-code, inline de definições curtas em git-conventions e refoco de clean-code em legibilidade e boilerplate mínimo, evitando repetição entre ## Workflow e ## Rules e mantendo cada passo verificável.'
+  },
+  {
+    date: '2026-12-02',
+    title: 'Consolidação inicial e guardrails de Git',
+    text: 'Substituição de git-workflow por git-conventions com foco em commits atômicos e Conventional Commits, além da remoção de scripts auxiliares triviais e correção de smells estruturais, eliminando automações redundantes e estabelecendo guardrails contra stage cego e reescrita destrutiva de histórico.'
   }
 ];

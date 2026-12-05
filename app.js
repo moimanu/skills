@@ -1,7 +1,13 @@
 const SKILLS = window.SKILLS || [];
+const CHANGELOG = window.CHANGELOG || [];
 const navEl = document.getElementById('skill-nav');
 const contentEl = document.getElementById('content');
 const themeToggleEl = document.getElementById('theme-toggle');
+const changelogToggleEl = document.getElementById('changelog-toggle');
+const changelogCloseEl = document.getElementById('changelog-close');
+const changelogDrawerEl = document.getElementById('changelog-drawer');
+const changelogBackdropEl = document.getElementById('changelog-backdrop');
+const changelogBodyEl = document.getElementById('changelog-body');
 
 function initTheme() {
   const saved = localStorage.getItem('skills-theme');
@@ -171,6 +177,54 @@ function renderNav(activeId) {
   }
 }
 
+function renderChangelog() {
+  changelogBodyEl.innerHTML = '';
+  for (const entry of CHANGELOG) {
+    const article = document.createElement('article');
+    article.className = 'changelog-entry';
+
+    const meta = document.createElement('p');
+    meta.className = 'meta';
+    meta.textContent = entry.date;
+
+    const title = document.createElement('h3');
+    title.className = 'changelog-title';
+    title.textContent = entry.title;
+
+    const text = document.createElement('p');
+    text.className = 'changelog-text';
+    text.textContent = entry.text;
+
+    article.append(meta, title, text);
+    changelogBodyEl.appendChild(article);
+  }
+}
+
+function openChangelog() {
+  changelogBackdropEl.hidden = false;
+  changelogDrawerEl.hidden = false;
+  changelogToggleEl.setAttribute('aria-expanded', 'true');
+  changelogCloseEl.focus();
+}
+
+function closeChangelog() {
+  if (changelogDrawerEl.hidden) return;
+  changelogBackdropEl.hidden = true;
+  changelogDrawerEl.hidden = true;
+  changelogToggleEl.setAttribute('aria-expanded', 'false');
+  changelogToggleEl.focus();
+}
+
+function initChangelog() {
+  renderChangelog();
+  changelogToggleEl.addEventListener('click', openChangelog);
+  changelogCloseEl.addEventListener('click', closeChangelog);
+  changelogBackdropEl.addEventListener('click', closeChangelog);
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeChangelog();
+  });
+}
+
 function selectSkill(skillId) {
   const skill = SKILLS.find((s) => s.id === skillId) || SKILLS[0];
   if (!skill) return;
@@ -229,7 +283,7 @@ function selectSkill(skillId) {
 
   mdBox.append(copyBtn, pre);
   mdSection.append(mdBox);
-  contentEl.append(header, compSection, mdSection);
+  contentEl.append(header, mdSection, compSection);
 
   copyBtn.addEventListener('click', async () => {
     try {
@@ -245,5 +299,6 @@ function selectSkill(skillId) {
 }
 
 initTheme();
+initChangelog();
 const initialId = window.location.hash.replace('#', '') || 'linguistic-economy';
 selectSkill(initialId);
